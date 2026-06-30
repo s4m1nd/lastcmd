@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lastcmd"
+version = "0.1.0"
+description = "xonsh-native last command/output clipboard helper"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+  { name = "Cristian Lazar", email = "clazar@sm1nd.com" },
+]
+keywords = ["xonsh", "clipboard", "terminal", "history", "cli"]
+dependencies = [
+  "xonsh>=0.23",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: System :: Shells",
+  "Topic :: Utilities",
+]
+
+[project.scripts]
+lastcmd = "lastcmd.cli:console_main"
+lnc = "lastcmd.cli:console_main"
+
+[project.entry-points."xonsh.xontribs"]
+lastcmd = "lastcmd.xontrib"
+
+[project.urls]
+Homepage = "https://github.com/s4m1nd/lastcmd"
+Repository = "https://github.com/s4m1nd/lastcmd"
+Issues = "https://github.com/s4m1nd/lastcmd/issues"
+
+[tool.setuptools.packages.find]
+include = ["lastcmd*"]
